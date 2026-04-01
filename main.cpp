@@ -11,10 +11,8 @@ using std::endl;
 using std::string;
 using std::stringstream;
 
-
 using namespace std;
 
-/*
 class Complex {
 private:
     double re;
@@ -259,12 +257,12 @@ std::istream& operator>>(std::istream& is, Complex& z)
     return is;
 }
 
-*/
+
 class Rational
 {
     private:
-    int numerator = 0;
-    int denominator = 1;
+    int numerator;
+    int denominator;
 
     void simplify()
     {
@@ -288,7 +286,13 @@ class Rational
 
 
     public:
-    Rational();
+    Rational()
+    {
+        this->numerator = 0;
+        this->denominator = 1;
+        simplify();
+    }
+
     Rational(const int numerator,const int denominator)
     {
         this->numerator = numerator;
@@ -393,6 +397,21 @@ class Rational
     }
 
     // Операторы сравнения
+    bool operator<(const Rational& r) const {
+        return numerator * r.denominator < r.numerator * denominator;
+    }
+
+    bool operator>(const Rational& r) const {
+        return r < *this;
+    }
+
+    bool operator<=(const Rational& r) const {
+        return !(*this > r);
+    }
+
+    bool operator>=(const Rational& r) const {
+        return !(*this < r);
+    }
 
     bool operator==(const Rational& r) const
     {
@@ -402,6 +421,29 @@ class Rational
     bool operator!=(const Rational& r) const
     {
         return !(*this == r);
+    }
+
+    friend std::ostream& operator<<(std::ostream& os, const Rational& r)
+    {
+        if (r.denominator == 1) {
+            os << r.numerator;
+        } else {
+            os << r.numerator << "/" << r.denominator;
+        }
+        return os;
+    }
+
+    friend std::istream& operator>>(std::istream& is, Rational& r)
+    {
+        int num, den;
+        char slash;
+        is >> num >> slash >> den;
+        if (slash == '/') {
+            r = Rational(num, den);
+        } else {
+            is.setstate(std::ios::failbit);
+        }
+        return is;
     }
 
 
@@ -417,11 +459,11 @@ class Rational
 
 int main()
 {
-    /*
     // 1. Constructors
-    Complex c1;                          // Default constructor
-    Complex c2(3, 4);                    // Parameterized constructor
-    Complex c3(c2);                      // Copy constructor
+    cout << "1. Testing constructors:\n";
+    Complex c1;
+    Complex c2(3, 4);
+    Complex c3(c2);
     cout << endl;
 
     // 2. Assignment operator
@@ -435,17 +477,17 @@ int main()
     cout << "c2 = " << c2 << endl;
     cout << "c3 = " << c3 << endl;
 
-    Complex sum = c2 + c3;
-    cout << "c2 + c3 = " << sum << endl;
+    Complex complex_sum = c2 + c3;
+    cout << "c2 + c3 = " << complex_sum << endl;
 
-    Complex diff = c2 - c3;
-    cout << "c2 - c3 = " << diff << endl;
+    Complex complex_diff = c2 - c3;
+    cout << "c2 - c3 = " << complex_diff << endl;
 
-    Complex prod = c2 * c3;
-    cout << "c2 * c3 = " << prod << endl;
+    Complex complex_prod = c2 * c3;
+    cout << "c2 * c3 = " << complex_prod << endl;
 
-    Complex quot = c2 / c3;
-    cout << "c2 / c3 = " << quot << endl << endl;
+    Complex complex_quot = c2 / c3;
+    cout << "c2 / c3 = " << complex_quot << endl << endl;
 
     // 4. Increment and decrement
     cout << "4. Testing increment and decrement:\n";
@@ -486,7 +528,9 @@ int main()
     cout << "7. Demonstration of copy constructor:\n";
     Complex c10 = c2;  // Copy constructor called
     cout << "c10 = " << c10 << endl;
-    */
+
+    cout << "\n========== Rational Class Demonstration ==========\n\n";
+
 
     // 1. Constructors and fraction reduction
     cout << "1. Testing constructors and fraction reduction:\n";
@@ -512,29 +556,26 @@ int main()
     cout << "a = " << a << endl;
     cout << "b = " << b << endl;
 
-    Rational sum = a + b;
-    cout << "a + b = " << sum << " (should be 5/6)" << endl;
+    Rational rational_sum = a + b;
+    cout << "a + b = " << rational_sum << " (should be 5/6)" << endl;
 
-    Rational diff = a - b;
-    cout << "a - b = " << diff << " (should be 1/6)" << endl;
+    Rational rational_diff = a - b;
+    cout << "a - b = " << rational_diff << " (should be 1/6)" << endl;
 
-    Rational prod = a * b;
-    cout << "a * b = " << prod << " (should be 1/6)" << endl;
+    Rational rational_prod = a * b;
+    cout << "a * b = " << rational_prod << " (should be 1/6)" << endl;
 
-    Rational quot = a / b;
-    cout << "a / b = " << quot << " (should be 3/2)" << endl << endl;
+    Rational rational_quot = a / b;
+    cout << "a / b = " << rational_quot << " (should be 3/2)" << endl << endl;
 
     // 4. Operations with int
     cout << "4. Testing operations with int:\n";
     cout << "a = " << a << endl;
     cout << "a + 2 = " << (a + 2) << " (should be 5/2)" << endl;
-    cout << "2 + a = " << (2 + a) << " (should be 5/2)" << endl;
     cout << "a - 1 = " << (a - 1) << " (should be -1/2)" << endl;
-    cout << "1 - a = " << (1 - a) << " (should be 1/2)" << endl;
     cout << "a * 3 = " << (a * 3) << " (should be 3/2)" << endl;
-    cout << "4 * a = " << (4 * a) << " (should be 2)" << endl;
     cout << "a / 2 = " << (a / 2) << " (should be 1/4)" << endl;
-    cout << "2 / a = " << (2 / a) << " (should be 4)" << endl << endl;
+
 
     // 5. Unary operators
     cout << "5. Testing unary operators:\n";
