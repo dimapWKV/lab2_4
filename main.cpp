@@ -345,6 +345,7 @@ class Rational
         return Rational(numerator + value * denominator, denominator);
     }
 
+
     Rational operator-(int value) const {
         return Rational(numerator - value * denominator, denominator);
     }
@@ -358,6 +359,23 @@ class Rational
             throw std::invalid_argument("Division by zero");
         }
         return Rational(numerator, denominator * value);
+    }
+
+    friend Rational operator+(int value, const Rational& r) {
+        return Rational(r.numerator + value * r.denominator, r.denominator);
+    }
+
+    friend Rational operator-(int value, const Rational& r) {
+        return Rational(r.numerator - value * r.denominator, r.denominator);
+    }
+
+    friend Rational operator*(int value, const Rational& r)
+    {
+        return Rational(r.numerator * value, r.denominator);
+    }
+
+    friend Rational operator/(int value, const Rational& r) {
+        return Rational(r.numerator, r.denominator*value);
     }
 
     //Унарные операторы
@@ -572,6 +590,7 @@ int main()
     cout << "4. Testing operations with int:\n";
     cout << "a = " << a << endl;
     cout << "a + 2 = " << (a + 2) << " (should be 5/2)" << endl;
+    cout << "2 + a = " << (2 + a) << " (should be 5/2)" << endl;
     cout << "a - 1 = " << (a - 1) << " (should be -1/2)" << endl;
     cout << "a * 3 = " << (a * 3) << " (should be 3/2)" << endl;
     cout << "a / 2 = " << (a / 2) << " (should be 1/4)" << endl;
